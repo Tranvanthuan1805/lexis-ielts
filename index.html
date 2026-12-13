@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lexis IELTS — nền tảng luyện thi IELTS 4 kỹ năng: Listening, Speaking, Reading, Writing.">
+  <meta name="theme-color" content="#F7F8FA">
+  <title>Lexis IELTS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E3A5F'/%3E%3Cpath d='M11 9v14h10' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+  <a class="skip-link" href="#view">Bỏ qua tới nội dung chính</a>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+      <a class="brand" href="#/dashboard" aria-label="Lexis IELTS — về Dashboard">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M11 9v14h10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-text"><strong>Lexis</strong><span>IELTS Learning</span></span>
+      </a>
+
+      <nav class="nav">
+        <p class="nav-section">Tổng quan</p>
+        <a class="nav-link" href="#/dashboard" data-route="dashboard"><i data-lucide="layout-dashboard" class="icon"></i><span>Dashboard</span></a>
+
+        <p class="nav-section">Kỹ năng</p>
+        <a class="nav-link" href="#/listening" data-route="listening"><i data-lucide="headphones" class="icon"></i><span>Listening</span></a>
+        <a class="nav-link" href="#/speaking" data-route="speaking"><i data-lucide="mic" class="icon"></i><span>Speaking</span></a>
+        <a class="nav-link" href="#/reading" data-route="reading"><i data-lucide="book-open" class="icon"></i><span>Reading</span></a>
+        <a class="nav-link" href="#/writing" data-route="writing"><i data-lucide="pen-line" class="icon"></i><span>Writing</span></a>
+
+        <p class="nav-section">Công cụ</p>
+        <a class="nav-link" href="#/vocabulary" data-route="vocabulary"><i data-lucide="library" class="icon"></i><span>Vocabulary</span></a>
+        <a class="nav-link" href="#/statistics" data-route="statistics"><i data-lucide="chart-column" class="icon"></i><span>Statistics</span></a>
+      </nav>
+
+      <button class="side-goal" id="side-goal" type="button" aria-label="Chỉnh sửa band mục tiêu">
+        <span class="side-goal-label">Band mục tiêu</span>
+        <span class="side-goal-values"><strong id="side-target">7.0</strong><span>Hiện tại <b id="side-current">—</b></span></span>
+        <span class="side-goal-edit"><i data-lucide="settings" class="icon"></i>Thiết lập</span>
+      </button>
+    </aside>
+    <div class="overlay" id="overlay" aria-hidden="true"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Mở menu" aria-controls="sidebar"><i data-lucide="menu" class="icon"></i></button>
+        <div class="topbar-title">
+          <p id="page-title" class="page-title">Dashboard</p>
+          <p id="page-subtitle" class="page-subtitle"></p>
+        </div>
+        <div class="topbar-actions">
+          <span class="chip-stat" title="Số ngày học liên tục"><i data-lucide="flame" class="icon"></i><strong id="streak-count">0</strong><span class="hide-sm">ngày</span></span>
+          <button class="icon-btn" id="settings-btn" type="button" aria-label="Thiết lập mục tiêu"><i data-lucide="settings" class="icon"></i></button>
+          <span class="avatar" id="avatar" aria-hidden="true">L</span>
+        </div>
+      </header>
+
+      <main id="view" class="view" tabindex="-1">
+        <div class="app-loader" role="status"><span class="spinner"></span>Đang tải dữ liệu học tập…</div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <div id="modal-root"></div>
+
+  <noscript><div class="noscript">Lexis IELTS cần bật JavaScript để hoạt động.</div></noscript>
+
+  <!-- Lucide Icons (bản đóng gói sẵn trong assets để chạy offline; ISC License) -->
+  <script src="assets/vendor/lucide.min.js"></script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
