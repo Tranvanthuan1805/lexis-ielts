@@ -881,3 +881,85 @@ mark.hl:hover { background: #F7E2A0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+/* ---------- 8. THEMES ----------
+   Theme xanh lá cho khu vực Listening. Bật bằng body[data-theme="green"]
+   (gán trong script.js → ROUTE_THEMES). Toàn bộ component dùng biến màu
+   nên chỉ cần ghi đè token. */
+body[data-theme="green"] {
+  --primary: #2F6B4F;
+  --primary-hover: #275C43;
+  --primary-50: #EEF6F1;
+  --primary-100: #D5EADD;
+  --accent: #4C9A72;
+  --c-listening: #3A7D5C;
+  --ring: 0 0 0 3px rgba(76, 154, 114, 0.28);
+  --bg: #F6F9F7;
+  --border-strong: #CFDDD4;
+}
+body[data-theme="green"] ::selection { background: #D3EBDC; }
+body[data-theme="green"] .topbar { background: rgba(246, 249, 247, 0.88); }
+body[data-theme="green"] .badge-listening,
+body[data-theme="green"] .skill-listening { background: #E6F2EA; color: #2F6B4F; }
+body[data-theme="green"] .tag { background: #F3F8F5; border-color: #DDE9E1; color: #3F5A4B; }
+body[data-theme="green"] .seg.is-done { background: #8DBFA3; }
+body[data-theme="green"] .option:has(input:checked) { border-color: #8DBFA3; }
+body[data-theme="green"] .page-intro h1 { color: #1F4A36; }
+
+/* Hiệu ứng nút */
+body[data-theme] .btn,
+body[data-theme] .chip,
+body[data-theme] .play-btn,
+body[data-theme] .nav-num,
+body[data-theme] .icon-btn {
+  position: relative;
+  overflow: hidden;
+  transition: background 0.18s, border-color 0.18s, color 0.18s, box-shadow 0.18s, transform 0.18s var(--ease);
+}
+body[data-theme] .btn:hover:not(:disabled),
+body[data-theme] .chip:hover,
+body[data-theme] .play-btn:hover,
+body[data-theme] .nav-num:hover { transform: translateY(-1px); }
+body[data-theme] .btn-primary:hover:not(:disabled),
+body[data-theme] .play-btn:hover { box-shadow: 0 6px 16px rgba(47, 107, 79, 0.25); }
+body[data-theme] .btn-ghost:hover:not(:disabled),
+body[data-theme] .chip:hover:not(.is-active) { border-color: var(--accent); color: var(--primary); background: var(--primary-50); box-shadow: 0 3px 10px rgba(47, 107, 79, 0.1); }
+body[data-theme] .chip.is-active { box-shadow: 0 4px 12px rgba(47, 107, 79, 0.22); }
+body[data-theme] .btn:active:not(:disabled),
+body[data-theme] .chip:active,
+body[data-theme] .play-btn:active,
+body[data-theme] .nav-num:active,
+body[data-theme] .icon-btn:active { transform: translateY(0) scale(0.96); box-shadow: none; }
+body[data-theme] .icon-btn:hover:not(:disabled) { background: var(--primary-50); color: var(--primary); }
+body[data-theme] .select:hover { border-color: var(--accent); }
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.18;
+  transform: scale(0);
+  pointer-events: none;
+  animation: ripple 0.55s ease-out forwards;
+}
+@keyframes ripple { to { transform: scale(1); opacity: 0; } }
+
+/* Thẻ bài luyện: viền nhấn + mũi tên khi hover */
+body[data-theme] .lesson-card { position: relative; overflow: hidden; }
+body[data-theme] .lesson-card::before {
+  content: '';
+  position: absolute; inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease);
+}
+body[data-theme] .lesson-card:hover { border-color: #BFD8C8; box-shadow: 0 8px 24px rgba(47, 107, 79, 0.1); transform: translateY(-2px); }
+body[data-theme] .lesson-card:hover::before { transform: scaleX(1); }
+body[data-theme] .lesson-card:hover h3 { color: var(--primary); }
+body[data-theme] .lesson-card h3 { transition: color 0.18s; }
+body[data-theme] .lesson-card:active { transform: translateY(0) scale(0.99); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ripple { display: none; }
+}

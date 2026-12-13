@@ -2276,6 +2276,26 @@ VIEWS.notfound = () => ({
    7. ROUTER & BOOTSTRAP
    --------------------------------------------------------- */
 let currentCleanup = null;
+/* Theme màu theo từng khu vực (xem style.css → THEMES) */
+const ROUTE_THEMES = { listening: 'green' };
+
+/* Hiệu ứng gợn sóng khi bấm nút (chỉ trong khu vực có theme) */
+function attachRipple() {
+  document.addEventListener('pointerdown', (e) => {
+    if (!document.body.dataset.theme) return;
+    const el = e.target.closest('.btn, .chip, .play-btn, .nav-num');
+    if (!el || el.disabled) return;
+    const rect = el.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height) * 1.6;
+    const r = document.createElement('span');
+    r.className = 'ripple';
+    r.style.width = r.style.height = `${size}px`;
+    r.style.left = `${e.clientX - rect.left - size / 2}px`;
+    r.style.top = `${e.clientY - rect.top - size / 2}px`;
+    el.appendChild(r);
+    r.addEventListener('animationend', () => r.remove());
+  });
+}
 
 function parseRoute() {
   const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
@@ -2322,6 +2342,7 @@ function render() {
     a.classList.toggle('is-active', active);
     if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
+  document.body.dataset.theme = ROUTE_THEMES[name] || '';
   viewEl.innerHTML = view.html;
   refreshIcons();
   if (view.mount) {
@@ -2345,6 +2366,7 @@ function init() {
   $('#side-goal').addEventListener('click', openSettings);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSidebar(); });
   window.addEventListener('hashchange', render);
+  attachRipple();
   window.addEventListener('beforeunload', () => { if (currentCleanup) { try { currentCleanup(); } catch (e) { /* bỏ qua */ } } });
   if (!location.hash) history.replaceState(null, '', '#/dashboard');
   render();
